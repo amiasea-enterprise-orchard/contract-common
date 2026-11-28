@@ -48,7 +48,7 @@ jobs:
       - name: Configure AWS credentials through OIDC
         uses: aws-actions/configure-aws-credentials@v6.3.0
         with:
-          role-to-assume: ${{ vars.ARTIFACT_PUBLISH_ROLE_ARN }}
+          role-to-assume: ${{ vars.ORCHARD_PUBLISHER_ROLE_ARN }}
           aws-region: us-east-1
           allowed-account-ids: ${{ vars.AWS_ACCOUNT_ID }}
 
@@ -61,7 +61,7 @@ jobs:
 
           aws codeartifact login \
             --tool dotnet \
-            --domain "${{ vars.CODEARTIFACT_DOMAIN }}" \
+            --domain "${{ vars.AWS_CODEARTIFACT_DOMAIN }}" \
             --domain-owner "${{ vars.AWS_ACCOUNT_ID }}" \
             --repository "$REPOSITORY" \
             --region us-east-1
